@@ -1,0 +1,40 @@
+#include<stdio.h>
+#define MAX 20
+
+int w[MAX],p[MAX],v[MAX][MAX],keep[MAX][MAX],n,M;
+
+int main(){
+    int i,j,r;
+
+    printf("Enter the max capacity of knapsack: ");
+    scanf("%d",&M);
+
+    printf("Enter number of objects: ");
+    scanf("%d",&n);
+
+    printf("Enter weights:\n");
+    for(i=1;i<=n;i++) scanf("%d",&w[i]);
+
+    printf("Enter profits:\n");
+    for(i=1;i<=n;i++) scanf("%d",&p[i]);
+
+    for(i=1;i<=n;i++)
+        for(j=1;j<=M;j++)
+            if(w[i]<=j && p[i]+v[i-1][j-w[i]]>v[i-1][j]){
+                v[i][j]=p[i]+v[i-1][j-w[i]];
+                keep[i][j]=1;
+            }
+            else
+                v[i][j]=v[i-1][j];
+
+    printf("\nOptimal solution = %d\n",&v[n][M]);
+
+    printf("\nItems included:\n");
+    for(i=n,r=M;i>=1;i--)
+        if(keep[i][r]){
+            printf("Item %d\n",i);
+            r-=w[i];
+        }
+
+    return 0;
+}

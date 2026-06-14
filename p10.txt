@@ -1,0 +1,32 @@
+#include<stdio.h>
+#define INF 999
+
+void d(int c[10][10],int n,int s,int D[]){
+    int v[10]={0},i,j,u,m;
+    for(i=1;i<=n;i++) D[i]=c[s][i];
+    v[s]=1;
+    for(i=1;i<n;i++){
+        m=INF;
+        for(j=1;j<=n;j++)
+            if(!v[j]&&D[j]<m) m=D[u=j];
+        v[u]=1;
+        for(j=1;j<=n;j++)
+            if(!v[j]&&D[u]+c[u][j]<D[j])
+                D[j]=D[u]+c[u][j];
+    }
+}
+
+int main(){
+    int c[10][10],D[10],n,s,i,j;
+    printf("Enter n value: ");
+    scanf("%d",&n);
+    printf("Enter the graph data:\n");
+    for(i=1;i<=n;i++)
+        for(j=1;j<=n;j++)
+            scanf("%d",&c[i][j]);
+    printf("Enter the source node: ");
+    scanf("%d",&s);
+    d(c,n,s,D);
+    for(i=1;i<=n;i++)
+        printf("\nShortest distance from %d to %d is %d",s,i,D[i]);
+}

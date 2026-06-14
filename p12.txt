@@ -1,0 +1,30 @@
+#include<stdio.h>
+#include<stdlib.h>
+int x[20],n,c;
+
+int safe(int k,int j){
+    for(int i=1;i<k;i++)
+        if(x[i]==j||abs(x[i]-j)==abs(i-k)) return 0;
+    return 1;
+}
+
+void nq(int k){
+    for(int j=1;j<=n;j++){
+        if(safe(k,j)){
+            x[k]=j;
+            if(k==n){
+                printf("\nSolution %d:\n",++c);
+                for(int i=1;i<=n;i++,printf("\n"))
+                    for(int j=1;j<=n;j++)
+                        printf("%c\t",x[i]==j?'Q':'X');
+            }else nq(k+1);
+        }
+    }
+}
+
+int main(){
+    printf("Enter the number of queens: ");
+    scanf("%d",&n);
+    nq(1);
+    if(!c) printf("No solution exists\n");
+}

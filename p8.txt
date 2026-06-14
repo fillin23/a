@@ -1,0 +1,49 @@
+#include<stdio.h>
+#include<time.h>
+
+int c[10][10],vis[10],n,i,j,a,b,u,v,ne=1,min,minc=0;
+
+int main(){
+    clock_t s,e;
+    s=clock();
+
+    printf("\nEnter the number of nodes: ");
+    scanf("%d",&n);
+
+    printf("\nEnter the adjacency matrix:\n");
+    for(i=1;i<=n;i++)
+        for(j=1;j<=n;j++){
+            scanf("%d",&c[i][j]);
+            if(c[i][j]==0)c[i][j]=999;
+        }
+
+    vis[1]=1;
+
+    while(ne<n){
+        min=999;
+        for(i=1;i<=n;i++)
+            for(j=1;j<=n;j++)
+                if(c[i][j]<min && vis[i]){
+                    min=c[i][j];
+                    a=u=i;
+                    b=v=j;
+                }
+
+        if(!vis[u] || !vis[v]){
+            printf("\nEdge %d: (%d -> %d) cost: %d",ne++,a,b,min);
+            minc+=min;
+            vis[b]=1;
+        }
+
+        c[a][b]=c[b][a]=999;
+    }
+
+    printf("\nMinimum cost = %d",minc);
+
+    e=clock();
+    printf("\nStart = %.1f",(double)s);
+    printf("\nEnd = %.1f",(double)e);
+    printf("\nTotal time = %.1f",(double)(e-s)/CLOCKS_PER_SEC);
+
+    return 0;
+}

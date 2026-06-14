@@ -1,0 +1,31 @@
+#include<stdio.h>
+#define M 10
+int s[M],x[M],d,n;
+
+void ss(int p,int k,int r){
+    int i;
+    x[k]=1;
+    if(p+s[k]==d){
+        for(i=1;i<=k;i++)
+            if(x[i]) printf("%d ",s[i]);
+        printf("\n");
+    }
+    else if(p+s[k]+s[k+1]<=d)
+        ss(p+s[k],k+1,r-s[k]);
+
+    if(p+r-s[k]>=d && p+s[k+1]<=d)
+        x[k]=0, ss(p,k+1,r-s[k]);
+}
+
+int main(){
+    int i,sum=0;
+    printf("Enter the value of n: ");
+    scanf("%d",&n);
+    printf("Enter the set in increasing order:\n");
+    for(i=1;i<=n;i++)
+        scanf("%d",&s[i]), sum+=s[i];
+    printf("Enter the max subset value: ");
+    scanf("%d",&d);
+    if(sum<d || s[1]>d) printf("No subset possible\n");
+    else printf("Subsets are:\n"), ss(0,1,sum);
+}
